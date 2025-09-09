@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PDF Poster Viewer</title>
+  <style>
+    body, html {
+      margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden;
+      background: #222;
+    }
+    #backBtn {
+      position: absolute;
+      top: 20px; left: 20px;
+      z-index: 10;
+      font-size: 2em;
+      padding: 20px 40px;
+      background: #fff;
+      color: #222;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      opacity: 0.8;
+    }
+    #pdfFrame {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+  <button id="backBtn">⬅ Back</button>
+  <iframe id="pdfFrame"></iframe>
+  <script>
+    // Get PDF URL from query string
+    function getQueryParam(name) {
+      let url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+    let pdfUrl = getQueryParam('file');
+    if (pdfUrl) {
+      document.getElementById('pdfFrame').src = pdfUrl;
+    } else {
+      document.getElementById('pdfFrame').style.display = 'none';
+      document.body.innerHTML += '<div style="color:white;font-size:2em;text-align:center;margin-top:20%;">No PDF specified.</div>';
+    }
+    // Set up back button
+    document.getElementById('backBtn').onclick = function() {
+      // Go back to your SharePoint homepage
+      window.location.href = "https://ecentral.sharepoint.com/sites/BrackmillsDCKiosk";
+    };
+  </script>
+</body>
+</html>
